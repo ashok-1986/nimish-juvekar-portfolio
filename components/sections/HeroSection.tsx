@@ -128,7 +128,7 @@ export default function HeroSection() {
   const cueOpacity = useTransform(progress, [0, 0.1], [1, 0]);
   const textTransform = useTransform(
     progress,
-    (value) => `scale(${1 + value * 0.10})`,
+    (value) => `scale(${1 + value * 2})`,
   );
 
   // Hand the top bar off to the site Navbar as soon as scrolling starts so the
@@ -149,7 +149,10 @@ export default function HeroSection() {
           pointerParallax={!reduceMotion}
         >
           <motion.div
-            style={{ transform: textTransform, transformOrigin: "center" }}
+            style={{
+              transform: reduceMotion ? "scale(1)" : textTransform,
+              transformOrigin: "center",
+            }}
             className="pointer-events-none flex w-full max-w-[760px] flex-col items-center text-center"
           >
             <h1 className="hero-title mb-0 whitespace-nowrap font-serif text-[clamp(4rem,12vw,10rem)] font-bold uppercase leading-none tracking-[-0.03em] text-obsidian">
