@@ -1,7 +1,7 @@
 # 001 — Sync hero text zoom with the portrait tunnel
 
-- **Status**: TODO
-- **Commit**: 9f35eec
+- **Status**: DONE
+- **Commit**: 73e400c
 - **Severity**: LOW
 - **Category**: 8. Missed opportunities
 - **Estimated scope**: 1 source file, approximately 10–20 changed lines
@@ -66,7 +66,7 @@ const opacity = useTransform(localProgress, [0, 0.18, 0.82, 0.98], [0, 1, 1, 0])
 
 ## Target
 
-Use the existing `progress` MotionValue to scale the **center copy wrapper only** from `1.00` at the start of the hero to `1.06` at the end. This keeps the headline, intro, CTA, and compact expertise list moving as one readable unit. Do not fade or translate the text. Keep the wide-screen side expertise rail, top bar, partner strip, watermark, and scroll cue unchanged.
+Use the existing `progress` MotionValue to scale the **center copy wrapper only** from `1.00` at the start of the hero to `1.10` at the end. This keeps the headline, intro, CTA, and compact expertise list moving as one readable unit. Do not fade or translate the text. Keep the wide-screen side expertise rail, top bar, partner strip, watermark, and scroll cue unchanged.
 
 Add a transform MotionValue alongside the existing progress mappings in `HeroSection.tsx`:
 
@@ -74,7 +74,7 @@ Add a transform MotionValue alongside the existing progress mappings in `HeroSec
 // target — interpolate a full transform string from the same progress as the cards
 const textTransform = useTransform(
   progress,
-  (value) => `scale(${1 + value * 0.06})`,
+  (value) => `scale(${1 + value * 0.10})`,
 );
 ```
 
@@ -90,7 +90,7 @@ Convert the existing center wrapper to `motion.div`, apply the mapped transform,
 </motion.div>
 ```
 
-Expected scale checkpoints: progress `0` → `1.00`; `0.5` → `1.03`; `1` → `1.06`. The existing spring (`stiffness: 80`, `damping: 30`, `restDelta: 0.0001`) continues to smooth scroll input. Because reduced-motion mode passes the fixed `frozenProgress` (`0.42`), the text holds a static `scale(1.0252)` rather than scaling as the user scrolls.
+Expected scale checkpoints: progress `0` → `1.00`; `0.5` → `1.05`; `1` → `1.10`. The existing spring (`stiffness: 80`, `damping: 30`, `restDelta: 0.0001`) continues to smooth scroll input. Because reduced-motion mode passes the fixed `frozenProgress` (`0.42`), the text holds a static `scale(1.042)` rather than scaling as the user scrolls.
 
 Animate only the `transform` property. Do not add opacity changes, CSS transitions, a new spring, pointer tracking, or new easing tokens; the scale should stay directly synchronized to the same progress value that drives the cards.
 
@@ -103,7 +103,7 @@ Animate only the `transform` property. Do not add opacity changes, CSS transitio
 
 ## Steps
 
-1. In `components/sections/HeroSection.tsx`, derive `textTransform` from the existing `progress` MotionValue with the exact mapping `scale(1 + value * 0.06)`. Do not create another scroll listener or independent progress source.
+1. In `components/sections/HeroSection.tsx`, derive `textTransform` from the existing `progress` MotionValue with the exact mapping `scale(1 + value * 0.10)`. Do not create another scroll listener or independent progress source.
 2. Change only the central content wrapper at the current lines 147–178 from `div` to `motion.div`; set `style={{ transform: textTransform, transformOrigin: "center" }}`. Keep its class list, copy, descendants, and closing position unchanged.
 3. Leave the wide-screen expertise rail and fixed-position hero elements untouched. Confirm reduced-motion uses the already-frozen `progress` value and therefore yields a constant transform while scrolling.
 
@@ -114,7 +114,7 @@ Animate only the `transform` property. Do not add opacity changes, CSS transitio
 - Do NOT scale or translate the header/navigation, partner strip, scroll cue, watermark, or wide-screen expertise rail.
 - Do NOT add dependencies, timers, entrance animations, opacity fades, or pointer-driven movement.
 - Do NOT add CSS transitions on `transform`; progress already runs through the existing spring and a second transition could introduce lag.
-- If the cited wrapper or progress wiring has drifted since commit `9f35eec`, STOP and report the mismatch instead of guessing.
+- If the cited wrapper or progress wiring has drifted since commit `73e400c`, STOP and report the mismatch instead of guessing.
 
 ## Verification
 
@@ -124,8 +124,8 @@ Animate only the `transform` property. Do not add opacity changes, CSS transitio
   - `npm run build` — expect a successful production build.
 - **Feel check**:
   - At a desktop viewport, slowly scroll the first hero viewport and reverse direction. The copy should grow smoothly with the cards and reverse without a jump; it must not appear to drift or fade.
-  - Pause at progress 0, 0.5, and 1. In DevTools, inspect the center wrapper's computed transform: scales should be approximately `1.00`, `1.03`, and `1.06` respectively.
+  - Pause at progress 0, 0.5, and 1. In DevTools, inspect the center wrapper's computed transform: scales should be approximately `1.00`, `1.05`, and `1.10` respectively.
   - Repeat at a 390px-wide mobile viewport. Confirm the copy remains centered, uncut at both edges, and readable over the moving cards.
-  - Enable `prefers-reduced-motion: reduce`, then scroll through the hero. The tunnel remains in its existing frozen arrangement and the center text scale remains constant (approximately `1.0252`); there must be no scroll-linked zoom.
+  - Enable `prefers-reduced-motion: reduce`, then scroll through the hero. The tunnel remains in its existing frozen arrangement and the center text scale remains constant (approximately `1.042`); there must be no scroll-linked zoom.
   - Confirm the CTA remains clickable and its `#projects` navigation is unchanged.
-- **Done when**: The central text's scale follows the same scroll progress as the image tunnel from `1.00` to `1.06`, remains visually readable at desktop and mobile sizes, and is static under reduced motion.
+- **Done when**: The central text's scale follows the same scroll progress as the image tunnel from `1.00` to `1.10`, remains visually readable at desktop and mobile sizes, and is static under reduced motion.

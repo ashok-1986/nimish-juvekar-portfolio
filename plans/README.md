@@ -2,7 +2,7 @@
 
 | # | Plan | Severity | Status |
 |---|---|---|---|
-| 001 | [Sync hero text zoom with the portrait tunnel](001-hero-text-zoom.md) | LOW | TODO |
+| 001 | [Sync hero text zoom with the portrait tunnel](001-hero-text-zoom.md) | LOW | DONE |
 
 ## Recommended execution order
 

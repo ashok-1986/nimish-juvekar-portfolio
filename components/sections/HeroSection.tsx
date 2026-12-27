@@ -126,6 +126,10 @@ export default function HeroSection() {
   const frozenProgress = useMotionValue(0.42);
   const progress = reduceMotion ? frozenProgress : smoothProgress;
   const cueOpacity = useTransform(progress, [0, 0.1], [1, 0]);
+  const textTransform = useTransform(
+    progress,
+    (value) => `scale(${1 + value * 0.10})`,
+  );
 
   // Hand the top bar off to the site Navbar as soon as scrolling starts so the
   // two headers never stack while the hero is pinned.
@@ -144,7 +148,10 @@ export default function HeroSection() {
           progress={progress}
           pointerParallax={!reduceMotion}
         >
-          <div className="pointer-events-none flex w-full max-w-[760px] flex-col items-center text-center">
+          <motion.div
+            style={{ transform: textTransform, transformOrigin: "center" }}
+            className="pointer-events-none flex w-full max-w-[760px] flex-col items-center text-center"
+          >
             <h1 className="hero-title mb-0 whitespace-nowrap font-serif text-[clamp(4rem,12vw,10rem)] font-bold uppercase leading-none tracking-[-0.03em] text-obsidian">
               NIMISH
             </h1>
@@ -175,7 +182,7 @@ export default function HeroSection() {
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
         </PerspectiveTunnelHero>
 
         {/* Top scrim keeps header legible while cards fly beneath it */}
