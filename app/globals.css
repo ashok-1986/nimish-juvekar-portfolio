@@ -400,6 +400,48 @@ input, select, textarea {
     padding-top: 48px !important;
     padding-bottom: 48px !important;
   }
+
+  /* Tunnel hero owns its full-viewport layout */
+  section.hero-tunnel {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+}
+
+/* Keep expertise labels legible while tunnel cards fly behind them */
+.hero-tunnel .hero-expertise,
+.hero-tunnel .hero-rail {
+  text-shadow:
+    0 0 10px rgba(250, 250, 250, 0.95),
+    0 0 22px rgba(250, 250, 250, 0.85);
+}
+
+/* ── Short viewports (landscape phones, small windows) ──────────────────── */
+@media (max-height: 560px) {
+  .hero-tunnel .hero-header {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .hero-tunnel .hero-title {
+    font-size: clamp(2.5rem, 9vh, 4.5rem);
+  }
+
+  .hero-tunnel .hero-copy {
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+
+  .hero-tunnel .hero-cta {
+    margin-top: 0.6rem;
+    font-size: 0.8125rem;
+  }
+
+  .hero-tunnel .hero-expertise,
+  .hero-tunnel .hero-cue {
+    display: none;
+  }
 }
 
 html {

@@ -3,6 +3,9 @@ import { DM_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { personalInfo } from "@/lib/data";
 import CustomCursor from "@/components/ui/CustomCursor";
+import { VendoProvider, VendoOverlay } from "@vendoai/vendo/react";
+import theme from "../.vendo/theme.json";
+import type { VendoTheme } from "@vendoai/vendo";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -114,8 +117,11 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col relative">
-        <CustomCursor />
-        {children}
+        <VendoProvider baseUrl="/api/vendo" theme={theme as VendoTheme}>
+          <CustomCursor />
+          {children}
+          <VendoOverlay />
+        </VendoProvider>
       </body>
     </html>
   );

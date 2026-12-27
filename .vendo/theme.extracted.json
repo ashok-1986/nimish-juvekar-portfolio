@@ -1,0 +1,8 @@
+{
+  "format": "vendo/theme-extracted@1",
+  "slots": {
+    "border": "#c8d8da",
+    "fontFamily": "Playfair Display, Georgia, serif",
+    "headingFamily": "Playfair Display, Georgia, serif"
+  }
+}
